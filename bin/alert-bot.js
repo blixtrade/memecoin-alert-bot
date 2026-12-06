@@ -4,7 +4,7 @@ import { c, footer, main, parseArgs, short, sleep } from "../lib/core.js";
 import { connect, makeFilter } from "../lib/feed.js";
 import { createNotifier, formatAlert } from "../lib/notify.js";
 import { createCopyFilter, passesCheck, quickCheck } from "../lib/check.js";
-import { numberFlag } from "../lib/options.js";
+import { numberFlag, checkFlags } from "../lib/options.js";
 
 const HELP = `memecoin-alert-bot: pump.fun launch and graduation alerts in Telegram and Discord
 
@@ -46,9 +46,26 @@ function loadEnv(file = ".env") {
   }
 }
 
+const KNOWN_FLAGS = [
+  "launches",
+  "migrations",
+  "migrations-only",
+  "min-dev-buy",
+  "name",
+  "exclude",
+  "max-top10",
+  "max-per-min",
+  "allow-copies",
+  "dry-run",
+  "help",
+];
+
 main(async () => {
-  const args = parseArgs(process.argv.slice(2), { booleans: ["launches", "migrations", "migrations-only", "dry-run", "help", "allow-copies"] });
+  const rawArgv = process.argv.slice(2);
+  if (rawArgv.includes("-h")) { console.log(HELP); return; }
+  const args = parseArgs(rawArgv, { booleans: ["launches", "migrations", "migrations-only", "dry-run", "help", "allow-copies"] });
   if (args.help) { console.log(HELP); return; }
+  checkFlags(args, KNOWN_FLAGS);
   loadEnv();
   const wantLaunches = !args["migrations-only"];
   const wantMigrations = Boolean(args.migrations || args["migrations-only"]);
