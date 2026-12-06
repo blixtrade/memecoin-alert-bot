@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { numberFlag } from "../lib/options.js";
+import { numberFlag, stringFlag } from "../lib/options.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cli = join(root, "bin", "alert-bot.js");
@@ -75,4 +75,18 @@ test("a non-numeric --min-dev-buy fails fast before connecting", async () => {
 test("zero is a valid numeric flag value, not a falsy default", () => {
   assert.equal(numberFlag({ "min-dev-buy": "0" }, "min-dev-buy"), 0);
   assert.equal(numberFlag({ "max-top10": "0" }, "max-top10"), 0);
+});
+
+test("stringFlag returns undefined when absent, string when given, and rejects bare/empty", () => {
+  assert.equal(stringFlag({}, "name"), undefined);
+  assert.equal(stringFlag({ name: "ai|agent" }, "name"), "ai|agent");
+  for (const raw of [true, "", "   "]) {
+    assert.throws(() => stringFlag({ name: raw }, "name"), /--name needs a value/);
+  }
+});
+
+test("bare --name fails fast before connecting", async () => {
+  const { code, stderr } = await runCli(["--name", "--migrations"]);
+  assert.equal(code, 1, `expected exit 1, got ${code}; stderr: ${stderr}`);
+  assert.match(stderr, /--name/);
 });
