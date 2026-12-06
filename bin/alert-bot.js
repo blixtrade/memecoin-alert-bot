@@ -4,7 +4,7 @@ import { c, footer, main, parseArgs, short, sleep } from "../lib/core.js";
 import { connect, makeFilter } from "../lib/feed.js";
 import { createNotifier, formatAlert } from "../lib/notify.js";
 import { createCopyFilter, passesCheck, quickCheck } from "../lib/check.js";
-import { numberFlag } from "../lib/options.js";
+import { numberFlag, stringFlag } from "../lib/options.js";
 
 const HELP = `memecoin-alert-bot: pump.fun launch and graduation alerts in Telegram and Discord
 
@@ -56,8 +56,8 @@ main(async () => {
   const maxTop10 = numberFlag(args, "max-top10") ?? null;
   const filter = makeFilter({
     minDevBuy: numberFlag(args, "min-dev-buy") ?? 0,
-    name: typeof args.name === "string" ? args.name : null,
-    exclude: typeof args.exclude === "string" ? args.exclude : null,
+    name: stringFlag(args, "name") ?? null,
+    exclude: stringFlag(args, "exclude") ?? null,
   });
   const log = (s) => console.error(c.dim(`[${new Date().toLocaleTimeString("en-GB")}] ${s}`));
 
