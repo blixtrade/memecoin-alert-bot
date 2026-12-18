@@ -2,7 +2,7 @@
 
 pump.fun alerts in Telegram and Discord. New Solana memecoin launches filtered by dev buy and keywords, plus graduations from the bonding curve with a holder-concentration check before they are sent.
 
-![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/memecoin-alert-bot/)
+[![npm version](https://img.shields.io/npm/v/memecoin-alert-bot?color=14f195)](https://www.npmjs.com/package/memecoin-alert-bot) [![npm downloads](https://img.shields.io/npm/dm/memecoin-alert-bot)](https://www.npmjs.com/package/memecoin-alert-bot) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/memecoin-alert-bot/)
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/memecoin-alerts?utm_source=github&utm_medium=readme&utm_campaign=memecoin-alert-bot)**.
 
@@ -18,10 +18,10 @@ pump.fun alerts in Telegram and Discord. New Solana memecoin launches filtered b
 
 You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install: no dependencies, no API keys.
 
-Run it straight from GitHub:
+Run it with npx (no install):
 
 ```bash
-npx -y github:blixtrade/memecoin-alert-bot --migrations-only --max-top10 30
+npx -y memecoin-alert-bot --migrations-only --max-top10 30
 ```
 
 Or clone it:
