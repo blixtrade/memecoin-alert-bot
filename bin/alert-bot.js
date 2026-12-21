@@ -6,6 +6,13 @@ import { createNotifier, formatAlert } from "../lib/notify.js";
 import { createCopyFilter, passesCheck, quickCheck } from "../lib/check.js";
 import { numberFlag, stringFlag, checkFlags } from "../lib/options.js";
 
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  const { readFileSync: _rfs } = await import("node:fs");
+  const { version: _v } = JSON.parse(_rfs(new URL("../package.json", import.meta.url), "utf8"));
+  console.log(_v);
+  process.exit(0);
+}
+
 const HELP = `memecoin-alert-bot: pump.fun launch and graduation alerts in Telegram and Discord
 
 Usage:
