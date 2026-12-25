@@ -1,4 +1,23 @@
-# Memecoin Alert Bot
+<p align="center">
+  <img src="assets/hero.svg" alt="Memecoin Alert Bot" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/blixtrade/memecoin-alert-bot/stargazers"><img src="https://img.shields.io/github/stars/blixtrade/memecoin-alert-bot?style=for-the-badge&logo=github&color=5865f2&labelColor=0b101b" alt="Stars"></a>
+  <a href="https://github.com/blixtrade/memecoin-alert-bot/actions"><img src="https://img.shields.io/github/actions/workflow/status/blixtrade/memecoin-alert-bot/test.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=0b101b" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Dependencies-0-14f195?style=for-the-badge&labelColor=0b101b" alt="0 Dependencies">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A518-5FA04E?style=for-the-badge&logo=node.js&logoColor=white&labelColor=0b101b" alt="Node">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge&labelColor=0b101b" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·
+  <b><a href="https://github.com/blixtrade">🛠️ All 45+ Blix Trade Tools</a></b> ·
+  <b><a href="https://blixvip.com/?utm_source=github&utm_medium=memecoin-alert-bot">⚡ Open BLIX (0% Fees)</a></b> ·
+  <b><a href="https://github.com/blixtrade/memecoin-alert-bot/issues">🤝 Good First Issues</a></b>
+</p>
+
+---
 
 pump.fun alerts in Telegram and Discord. New Solana memecoin launches filtered by dev buy and keywords, plus graduations from the bonding curve with a holder-concentration check before they are sent.
 
