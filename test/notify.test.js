@@ -89,3 +89,23 @@ test("the plain-text version for --dry-run has no Discord escapes or markup", ()
   const g = formatAlert({ type: "migration", mint: "M", name: "", symbol: "", check: null });
   assert.equal(g.text, "🎓 Graduated: M\nM");
 });
+test("a 4xx answer fails at once without retrying (#3)", async () => {
+  let hits = 0;
+  const server = createServer((req, res) => {
+    hits++;
+    res.writeHead(400, { "content-type": "application/json" });
+    res.end(JSON.stringify({ description: "Bad Request: chat not found" }));
+  });
+  await new Promise((r) => server.listen(0, r));
+  process.env.TELEGRAM_API_BASE = `http://127.0.0.1:${server.address().port}`;
+  const { createNotifier } = await import(`../lib/notify.js?fresh=${Date.now()}`);
+  const logs = [];
+  const n = createNotifier({ telegramToken: "T", telegramChat: "42", gapMs: 1, log: (m) => logs.push(m) });
+  n.send(formatAlert(launch));
+  await n.idle();
+  server.close();
+  assert.equal(hits, 1);
+  assert.equal(n.stats().failed, 1);
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /HTTP 400/);
+});
