@@ -1,6 +1,6 @@
 {
   "name": "memecoin-alert-bot",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "pump.fun alert bot for Telegram and Discord: new Solana memecoin launches and bonding-curve graduations, filtered and holder-checked.",
   "type": "module",
   "bin": {
