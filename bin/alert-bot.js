@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from "node:fs";
+import { loadEnv } from "../lib/env.js";
 import { c, footer, main, parseArgs, short, sleep } from "../lib/core.js";
 import { connect, makeFilter } from "../lib/feed.js";
 import { createNotifier, formatAlert } from "../lib/notify.js";
@@ -43,15 +43,6 @@ Examples:
   alert-bot --migrations-only --max-top10 30
   alert-bot --min-dev-buy 2 --name "ai|agent" --migrations
 `;
-
-/** Minimal .env loader: KEY=value lines, existing environment wins. */
-function loadEnv(file = ".env") {
-  if (!existsSync(file)) return;
-  for (const line of readFileSync(file, "utf8").split("\n")) {
-    const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/.exec(line);
-    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-  }
-}
 
 const KNOWN_FLAGS = [
   "launches",
